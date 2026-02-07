@@ -1,0 +1,49 @@
+📽️ Hawkins Lab: Project Presentation Guide
+Use these notes to build your PowerPoint slides. Structured to cover potential hackathon rubrics like Innovation, Design, Technical Complexity, and Completeness.
+
+🟢 Slide 1: Title & Vision
+Title: Hawkins Lab - A Stranger Things Interactive Experience Tagline: "Entering the Upside Down directly from your browser." Vision: To recreate the iconic, eerie atmosphere of Stranger Things using modern web technologies, transforming a standard web interface into a 1980s immersive horror experience.
+
+🟡 Slide 2: The Concept
+Inspiration: Joyce Byers' iconic alphabet wall from Season 1. Goal: Build a fully interactive communication device that feels like a portal to the Upside Down. Key Aesthetic:
+
+Retro 80s Technology (CRT Screens, Scanlines).
+Analog Horror (VHS glitching, signal interference).
+Physicality (Sagging wires, hand-painted letters, glowing vintage bulbs).
+🟠 Slide 3: Key Features (The "Wow" Factor)
+1. Joyce’s Alphabet Wall
+Physics-Based Rendering: It's not just a background image. The wires are rendered using SVG Bezier Curves that calculate a natural "sag" effect.
+Dynamic Lighting: Each C9 bulb casts a real-time colored glow (box-shadow) that illuminates the wall when active.
+Pixel-Perfect Retro: Custom CSS filters apply a pixelated, 8-bit aesthetic to both the bulbs and the hand-painted letters.
+2. The Atmosphere
+Full-Screen CRT Immersion: No borders. The entire viewport is curved and warped like an old television screen using CSS transformations and vignettes.
+Dynamic Audio: Spatial audio system that crossfades between 80s synth (Kate Bush) and horror ambience based on your "Sanity" level.
+3. Possession Mode (The Twist)
+Sanity System: A "Sanity Meter" tracks user stability.
+The Upside Down: When Sanity hits 0%, the UI is hijacked.
+Screen goes pitch black.
+Control is locked.
+An eerie image of the Upside Down is revealed after a delay.
+Recovery: Users must enter the Konami Code to regain control.
+🔴 Slide 4: Technical Challenges & Solutions
+Challenge 1: Realistic Wire Physics in React
+Problem: Static SVG lines looked fake and didn't align with the Responsive grid of bulbs.
+Solution: Implemented a custom math helper function (
+getWireSagOffset
+) that calculates the exact Y-position for each bulb based on its index, snapping it perfectly to a quadratic bezier curve.
+Challenge 2: "Retro" Feel in a Modern Browser
+Problem: Modern screens are too sharp and clean.
+Solution:
+Used image-rendering: pixelated for that crunchy 16-bit look.
+Applied mix-blend-mode: overlay layers for scanlines and noise.
+Disabled font smoothing for raw, blocky typography.
+🟣 Slide 5: Tech Stack
+Frontend Library: React (TypeScript)
+Styling: Tailwind CSS + Custom CSS Animations (@keyframes)
+Animation Engine: Framer Motion (for smooth transitions and layout)
+State Management: Zustand (handling global states like 'Possessed' and 'Sanity')
+Audio: Web Audio API
+🔵 Slide 6: Future Roadmap
+Voice Recognition: Use the microphone to light up letters by speaking.
+Multiplayer Seance: WebSocket integration to let a second user control the lights from another device ("The Upside Down").
+AR Integration: Project the wall onto a real room surface.
